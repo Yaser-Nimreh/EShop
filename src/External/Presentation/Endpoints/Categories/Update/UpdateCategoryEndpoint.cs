@@ -25,7 +25,7 @@ internal sealed class UpdateCategoryEndpoint : ApiEndpoint
                 .Create(request.Adapt<UpdateCategoryCommand>() with { Id = id })
                 .Bind(command => sender.Send(command, cancellationToken))
                 .Match(
-                    onSuccess: Results.NoContent,
+                    onSuccess: result => Results.NoContent(),
                     onFailure: HandleFailure);
 
         })

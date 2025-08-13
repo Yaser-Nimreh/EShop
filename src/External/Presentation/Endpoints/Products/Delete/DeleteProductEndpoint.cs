@@ -23,7 +23,7 @@ internal sealed class DeleteProductEndpoint : ApiEndpoint
                 .Create(new DeleteProductCommand(id))
                 .Bind(command => sender.Send(command, cancellationToken))
                 .Match(
-                    onSuccess: Results.NoContent,
+                    onSuccess: result => Results.NoContent(),
                     onFailure: HandleFailure);
         })
         .WithName("DeleteProduct")

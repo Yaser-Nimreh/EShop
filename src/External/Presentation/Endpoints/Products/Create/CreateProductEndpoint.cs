@@ -25,7 +25,7 @@ internal sealed class CreateProductEndpoint : ApiEndpoint
                 .Create(request.Adapt<CreateProductCommand>())
                 .Bind(command => sender.Send(command, cancellationToken))
                 .Match(
-                    onSuccess: id => Results.Created($"/products/{id}", id),
+                    onSuccess: result => Results.Created($"/products/{result.Id}", result.Id),
                     onFailure: HandleFailure);
         })
         .WithName("CreateProduct")

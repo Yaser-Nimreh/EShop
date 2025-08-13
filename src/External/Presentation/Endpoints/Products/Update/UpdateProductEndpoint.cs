@@ -26,7 +26,7 @@ internal sealed class UpdateProductEndpoint : ApiEndpoint
                 .Create(request.Adapt<UpdateProductCommand>() with { Id = id })
                 .Bind(command => sender.Send(command, cancellationToken))
                 .Match(
-                    onSuccess: Results.NoContent,
+                    onSuccess: result => Results.NoContent(),
                     onFailure: HandleFailure);
         })
         .WithName("UpdateProduct")

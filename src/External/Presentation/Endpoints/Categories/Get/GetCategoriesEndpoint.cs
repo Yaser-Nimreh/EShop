@@ -1,5 +1,6 @@
 ﻿using Application.UseCases.Categories.Queries.Get;
 using Application.UseCases.Categories.Responses;
+using Domain.Pagination;
 using Domain.Results;
 using MediatR;
 using Microsoft.AspNetCore.Builder;
@@ -19,10 +20,10 @@ internal sealed class GetCategoriesEndpoint : ApiEndpoint
             CancellationToken cancellationToken) =>
         {
             return await Result
-                .Create(new GetCategoriesQuery())
+                .Create(new GetCategoriesQuery(new PaginationRequest()))
                 .Bind(query => sender.Send(query, cancellationToken))
                 .Match(
-                    onSuccess: response => Results.Ok(response),
+                    onSuccess: result => Results.Ok(result.Categories),
                     onFailure: HandleFailure);
         })
         .WithName("GetCategories")

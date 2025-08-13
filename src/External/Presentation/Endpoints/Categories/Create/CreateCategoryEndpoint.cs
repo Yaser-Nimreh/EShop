@@ -25,7 +25,7 @@ internal sealed class CreateCategoryEndpoint : ApiEndpoint
                 .Create(request.Adapt<CreateCategoryCommand>())
                 .Bind(command => sender.Send(command, cancellationToken))
                 .Match(
-                    onSuccess: id => Results.Created($"/categories/{id}", id),
+                    onSuccess: result => Results.Created($"/categories/{result.Id}", result.Id),
                     onFailure: HandleFailure);
         })
         .WithName("CreateCategory")

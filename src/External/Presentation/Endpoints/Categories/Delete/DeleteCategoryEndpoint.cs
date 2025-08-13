@@ -23,7 +23,7 @@ internal sealed class DeleteCategoryEndpoint : ApiEndpoint
                 .Create(new DeleteCategoryCommand(id))
                 .Bind(command => sender.Send(command, cancellationToken))
                 .Match(
-                    onSuccess: Results.NoContent,
+                    onSuccess: result => Results.NoContent(),
                     onFailure: HandleFailure);
         })
         .WithName("DeleteCategory")
